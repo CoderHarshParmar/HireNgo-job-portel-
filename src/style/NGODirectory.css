@@ -1,0 +1,305 @@
+/* ============================================================
+   NGO DIRECTORY PAGE
+   ============================================================ */
+
+.ngo-content {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+  padding: 50px 0 80px;
+}
+
+.ngo-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ngo-heading-row h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ngo-heading-row p {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* Filters */
+.ngo-filters {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  grid-template-columns: 1.5fr 1.1fr 1fr 1.2fr auto;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.ngo-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ngo-search-field svg {
+  position: absolute;
+  left: 14px;
+  color: var(--teal);
+  pointer-events: none;
+}
+
+.ngo-search-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.ngo-search-field input:hover {
+  border-color: var(--teal);
+  background: #ffffff;
+}
+
+.ngo-filters select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.ngo-filters select:hover {
+  border-color: var(--teal);
+  background: #ffffff;
+}
+
+.ngo-reset-btn {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.ngo-reset-btn:hover {
+  background: var(--teal);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.ngo-reset-btn:active {
+  transform: scale(0.95);
+}
+
+/* Grid */
+.ngo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ngo-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+  animation: fadeUp 0.55s var(--ease-out) both;
+}
+
+.ngo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s var(--ease-out);
+}
+
+.ngo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(13, 148, 136, 0.42);
+}
+
+.ngo-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ngo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--teal-soft), #ccfbf1);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: transform 0.38s var(--ease-spring), background var(--t-fast), color var(--t-fast);
+}
+
+.ngo-card:nth-child(even) .ngo-icon {
+  background: linear-gradient(135deg, var(--coral-soft), #fed7aa);
+  color: var(--coral-dark);
+  border-color: #fed7aa;
+}
+
+.ngo-card:hover .ngo-icon {
+  transform: scale(1.1) rotate(-10deg);
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #ffffff;
+}
+
+.ngo-card:nth-child(even):hover .ngo-icon {
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  color: #ffffff;
+}
+
+.ngo-card h3 {
+  font-size: 19.5px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  transition: color var(--t-fast);
+}
+
+.ngo-card:hover h3 {
+  color: var(--teal-dark);
+}
+
+.ngo-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ngo-desc {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+  flex: 1;
+}
+
+/* SDG Badges */
+.ngo-sdgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0 20px;
+}
+
+.ngo-sdgs span {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  border: 1px solid var(--teal-soft-2);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+
+.ngo-sdgs span:hover {
+  background: var(--teal);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Button */
+.ngo-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-med);
+}
+
+.ngo-profile-btn svg {
+  transition: transform var(--t-fast);
+}
+
+.ngo-profile-btn:hover {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-teal);
+}
+
+.ngo-profile-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.ngo-profile-btn:active {
+  transform: scale(0.95);
+}
+
+.ngo-empty {
+  grid-column: 1 / -1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ngo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ngo-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ngo-search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .ngo-grid,
+  .ngo-filters {
+    grid-template-columns: 1fr;
+  }
+}

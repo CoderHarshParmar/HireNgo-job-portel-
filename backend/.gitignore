@@ -8,4 +8,4 @@ backend/node_modules/
 backend/.env
 backend/.env.*
 
-.DS_Store
+.DS_Storehit
